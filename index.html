@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё SPA приложение</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #2ecc71;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        main {
+            padding: 2rem;
+            min-height: calc(100vh - 140px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        h2 {
+            color: #3498db;
+            margin: 1.5rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(52, 152, 219, 0.8), rgba(44, 62, 80, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%233498db"/><path d="M0 0L100 100M100 0L0 100" stroke="%232c3e50" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            color: white;
+            border: none;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #27ae60;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid #3498db;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav li {
+                margin: 0;
+            }
+
+            nav a {
+                display: block;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">My<span>SPA</span></div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" class="nav-link active">Главная</a></li>
+                        <li><a href="#about" class="nav-link">О нас</a></li>
+                        <li><a href="#services" class="nav-link">Услуги</a></li>
+                        <li><a href="#contact" class="nav-link">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main id="app">
+            <!-- Страница Главная -->
+            <section id="home" class="page active">
+                <div class="hero">
+                    <h1>Добро пожаловать в наше SPA приложение</h1>
+                    <p>Испытайте возможности современного одностраничного приложения с навигацией без перезагрузки страницы</p>
+                    <a href="#about" class="btn nav-link">Узнать больше</a>
+                </div>
+
+                <h2>Почему выбирают нас?</h2>
+                <div class="features">
+                    <div class="feature">
+                        <i>🚀</i>
+                        <h3>Высокая производительность</h3>
+                        <p>Наше приложение работает быстро и плавно благодаря использованию современных технологий.</p>
+                    </div>
+                    <div class="feature">
+                        <i>📱</i>
+                        <h3>Адаптивный дизайн</h3>
+                        <p>Идеально отображается на всех устройствах - от смартфонов до настольных компьютеров.</p>
+                    </div>
+                    <div class="feature">
+                        <i>🔧</i>
+                        <h3>Простота использования</h3>
+                        <p>Интуитивно понятный интерфейс делает навигацию по приложению легкой и приятной.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Страница О нас -->
+            <section id="about" class="page">
+                <h1>О нашей компании</h1>
+                <p>Мы - команда профессионалов, занимающаяся разработкой современных веб-приложений с 2015 года. Наша миссия - создавать продукты, которые делают жизнь наших клиентов проще и эффективнее.</p>
+                
+                <h2>Наша история</h2>
+                <p>Начав с небольшой студии из трех человек, мы выросли в компанию с более чем 50 сотрудниками. За это время мы реализовали более 200 проектов для клиентов из различных отраслей.</p>
+                
+                <h2>Наша команда</h2>
+                <div class="team">
+                    <div class="team-member">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%233498db'/><circle cx='75' cy='60' r='30' fill='%23fff'/><path d='M75 90 Q45 150 105 150 Z' fill='%23fff'/></svg>" alt="Алексей Петров">
+                        <h3>Алексей Петров</h3>
+                        <p>Генеральный директор</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%232ecc71'/><circle cx='75' cy='60' r='30' fill='%23fff'/><path d='M75 90 Q45 150 105 150 Z' fill='%23fff'/></svg>" alt="Мария Иванова">
+                        <h3>Мария Иванова</h3>
+                        <p>Технический директор</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23e74c3c'/><circle cx='75' cy='60' r='30' fill='%23fff'/><path d='M75 90 Q45 150 105 150 Z' fill='%23fff'/></svg>" alt="Дмитрий Сидоров">
+                        <h3>Дмитрий Сидоров</h3>
+                        <p>Lead Developer</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Страница Услуги -->
+            <section id="services" class="page">
+                <h1>Наши услуги</h1>
+                <p>Мы предлагаем полный цикл разработки - от концепции и дизайна до реализации и поддержки.</p>
+                
+                <h2>Веб-разработка</h2>
+                <p>Создаем современные, быстрые и безопасные веб-приложения с использованием передовых технологий.</p>
+                
+                <h2>Мобильные приложения</h2>
+                <p>Разрабатываем кроссплатформенные мобильные приложения, которые работают на iOS и Android.</p>
+                
+                <h2>UI/UX дизайн</h2>
+                <p>Создаем интуитивно понятные и привлекательные интерфейсы, ориентированные на пользователя.</p>
+                
+                <h2>Техническая поддержка</h2>
+                <p>Обеспечиваем бесперебойную работу ваших приложений и оперативно решаем возникающие проблемы.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i>💻</i>
+                        <h3>Веб-приложения</h3>
+                        <p>React, Vue, Angular, Node.js</p>
+                    </div>
+                    <div class="feature">
+                        <i>📱</i>
+                        <h3>Мобильные приложения</h3>
+                        <p>React Native, Flutter, Ionic</p>
+                    </div>
+                    <div class="feature">
+                        <i>🎨</i>
+                        <h3>UI/UX дизайн</h3>
+                        <p>Figma, Adobe XD, Sketch</p>
+                    </div>
+                    <div class="feature">
+                        <i>☁️</i>
+                        <h3>Облачные решения</h3>
+                        <p>AWS, Google Cloud, Azure</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Страница Контакты -->
+            <section id="contact" class="page">
+                <h1>Свяжитесь с нами</h1>
+                <p>Мы всегда рады новым проектам и сотрудничеству. Свяжитесь с нами любым удобным способом.</p>
+                
+                <div class="contact-info">
+                    <h2>Контактная информация</h2>
+                    <p><strong>Адрес:</strong> г. Москва, ул. Примерная, д. 123</p>
+                    <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+                    <p><strong>Email:</strong> info@example.com</p>
+                    <p><strong>Режим работы:</strong> Пн-Пт: 9:00-18:00</p>
+                </div>
+                
+                <h2>Форма обратной связи</h2>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить сообщение</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Моё SPA приложение. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Основной класс приложения
+        class SPA {
+            constructor() {
+                this.currentPage = 'home';
+                this.init();
+            }
+
+            init() {
+                // Инициализация навигации
+                this.setupNavigation();
+                
+                // Обработка кнопок назад/вперед
+                window.addEventListener('popstate', (event) => {
+                    this.navigate(window.location.hash.substring(1) || 'home', false);
+                });
+                
+                // Обработка мобильного меню
+                this.setupMobileMenu();
+                
+                // Обработка формы
+                this.setupForm();
+                
+                // Первоначальная навигация
+                const initialPage = window.location.hash.substring(1) || 'home';
+                this.navigate(initialPage, false);
+            }
+
+            setupNavigation() {
+                // Обработка кликов по навигационным ссылкам
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = e.target.getAttribute('href').substring(1);
+                        this.navigate(page, true);
+                    });
+                });
+            }
+
+            setupMobileMenu() {
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                const nav = document.getElementById('mainNav');
+                
+                mobileMenuBtn.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                });
+                
+                // Закрытие меню при клике на ссылку
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        nav.classList.remove('active');
+                    });
+                });
+            }
+
+            setupForm() {
+                const contactForm = document.getElementById('contactForm');
+                if (contactForm) {
+                    contactForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        alert('Сообщение отправлено! (Это демо, сообщение никуда не отправляется)');
+                        contactForm.reset();
+                    });
+                }
+            }
+
+            navigate(page, addToHistory = true) {
+                // Скрываем все страницы
+                document.querySelectorAll('.page').forEach(p => {
+                    p.classList.remove('active');
+                });
+                
+                // Показываем выбранную страницу
+                const targetPage = document.getElementById(page);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                    this.currentPage = page;
+                    
+                    // Обновляем активную ссылку в навигации
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${page}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                    
+                    // Добавляем запись в историю
+                    if (addToHistory) {
+                        window.history.pushState({ page }, '', `#${page}`);
+                    }
+                    
+                    // Прокручиваем к началу страницы
+                    window.scrollTo(0, 0);
+                } else {
+                    // Если страница не найдена, перенаправляем на главную
+                    this.navigate('home', addToHistory);
+                }
+            }
+        }
+
+        // Инициализация приложения после загрузки DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            new SPA();
+        });
+    </script>
+</body>
+</html>
